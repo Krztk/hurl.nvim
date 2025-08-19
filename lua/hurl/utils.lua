@@ -137,6 +137,13 @@ M.format = function(body, type)
   end
 
   M.log_info('formatted body: ' .. table.concat(stdout, '\n'))
+
+  if vim.fn.has('win32') == 1 then
+    for i, line in ipairs(stdout) do
+      stdout[i] = line:gsub('\r', '')
+    end
+  end
+
   return stdout
 end
 
